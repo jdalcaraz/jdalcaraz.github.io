@@ -6,7 +6,7 @@ project:
     - js/
 
 website:
-  title: "Juan Diego Alcaraz Hernández"
+  title: "Big River, el portafolios personal de Juan Diego Alcaraz Hernández"
   site-url: "https://jdalcaraz.github.io"
   navbar:
     right:

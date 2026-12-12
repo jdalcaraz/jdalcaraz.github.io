@@ -1,7 +1,6 @@
 ---
 lang: en
-title: "Juan Diego Alcaraz Hernández"
-title-block-style: none
+pagetitle: "Juan Diego Alcaraz Hernández"
 ---
 
 ```{r}
