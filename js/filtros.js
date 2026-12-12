@@ -14,6 +14,12 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   });
+  document.querySelectorAll(".ver-bibtex").forEach(function (b) {
+    b.addEventListener("click", function () {
+      const caja = b.closest(".pub").querySelector(".bibtex-caja");
+      caja.hidden = !caja.hidden;
+    });
+  });
   document.querySelectorAll(".copiar").forEach(function (b) {
     b.addEventListener("click", function () {
       const texto = b.parentElement.querySelector("pre").innerText;

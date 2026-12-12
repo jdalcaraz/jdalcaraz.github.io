@@ -28,7 +28,7 @@ source(file.path(.raiz(), "R", "metadatos.R"), encoding = "UTF-8")
     out <- paste(out, f)
   }
   if (nchar(out) > max * 1.4) out <- sub("\\s+\\S*$", "", substr(out, 1, max))
-  if (nchar(out) < nchar(txt)) out <- paste0(out, "…")
+  if (nchar(out) < nchar(txt)) out <- paste0(out, " […]")
   out
 }
 
@@ -118,24 +118,24 @@ html_publicaciones <- function(pubs, t, variantes) {
     acciones <- tagList(
       if (!is.null(pb$url)) a(class = "boton", href = pb$url, target = "_blank", rel = "noopener",
                              tags$i(class = "bi bi-box-arrow-up-right"), if (!is.null(pb$doi)) "DOI" else "Link"),
-      if (!is.null(pb$pdf)) a(class = "boton", href = pb$pdf, target = "_blank", rel = "noopener",
-                             tags$i(class = "bi bi-file-earmark-pdf"), "PDF"),
-      if (!is.null(pb$bibtex)) tags$details(class = "bibtex",
-        tags$summary(class = "boton", tags$i(class = "bi bi-quote"), "BibTeX"),
-        tags$pre(pb$bibtex),
-        tags$button(class = "boton copiar", `data-copiado` = t$copiado, t$copiar)),
-      if (!is.null(pb$citas)) span(class = "citas", paste0(t$citas, ": ", pb$citas)),
-      if (!is.null(pb$doi) && pb$tipo == "articulo")
-        div(class = "altmetric-embed", `data-badge-type` = "donut",
-            `data-doi` = pb$doi, `data-hide-no-mentions` = "true")
+      if (!is.null(pb$bibtex)) tags$button(class = "boton ver-bibtex", type = "button",
+                                           tags$i(class = "bi bi-quote"), "BibTeX"),
+      if (!is.null(pb$citas)) span(class = "citas", paste0(t$citas, ": ", pb$citas))
     )
-    tags$article(class = "pub", `data-tipo` = pb$tipo,
+    con_altmetric <- !is.null(pb$doi) && pb$tipo == "articulo"
+    tags$article(class = paste("pub", if (con_altmetric) "con-altmetric"), `data-tipo` = pb$tipo,
       span(class = paste("etiqueta", pb$tipo), t$filtros[[pb$tipo]]),
       h4(class = "pub-titulo", pb$titulo),
       p(class = "pub-autores", .resaltar_autor(pb$autores, variantes)),
       p(class = "pub-fuente", pb$fuente),
       if (!is.null(pb$resumen)) p(class = "pub-resumen", pb$resumen),
-      div(class = "pub-acciones", acciones)
+      div(class = "pub-acciones", acciones),
+      if (!is.null(pb$bibtex)) div(class = "bibtex-caja", hidden = NA,
+        tags$pre(pb$bibtex),
+        tags$button(class = "boton copiar", type = "button", `data-copiado` = t$copiado, t$copiar)),
+      if (con_altmetric)
+        div(class = "altmetric-embed", `data-badge-type` = "donut",
+            `data-doi` = pb$doi, `data-hide-no-mentions` = "true")
     )
   }
 

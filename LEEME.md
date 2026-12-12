@@ -1,4 +1,4 @@
-# Portafolio académico de Juan Diego Alcaraz Hernández (sitio v05)
+# Portafolio académico de Juan Diego Alcaraz Hernández (sitio v06)
 
 Web hecha con Quarto + R. Todo el contenido está en `datos/`:
 
@@ -25,7 +25,7 @@ y vuelve a generar la web.
 
 ## Notas
 - Citas: OpenAlex. BibTeX y datos del artículo: doi.org (editorial). Resumen: primeras frases del oficial, sin modificar.
-- El PDF solo aparece si OpenAlex indica una copia legal en acceso abierto.
+- Sin botón de PDF (decisión del 2026-12-12).
 - Badge de Altmetric: solo en artículos con DOI y con menciones.
 - Todavía NO está en GitHub. Se publicará en `jdalcaraz.github.io` solo con tu permiso.
 
