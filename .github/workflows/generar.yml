@@ -28,9 +28,9 @@ jobs:
 
       - name: Comprobar el resultado
         run: |
-          echo "Publicaciones (ES): $(grep -o 'class="pub"' _site/index.html | wc -l)"
-          echo "Publicaciones (EN): $(grep -o 'class="pub"' _site/en/index.html | wc -l)"
-          echo "Con BibTeX: $(grep -o 'class="bibtex"' _site/index.html | wc -l)"
+          echo "Publicaciones (ES): $(grep -oE 'class="pub( con-altmetric)?"' _site/index.html | wc -l)"
+          echo "Publicaciones (EN): $(grep -oE 'class="pub( con-altmetric)?"' _site/en/index.html | wc -l)"
+          echo "Con BibTeX: $(grep -o 'class="bibtex-caja"' _site/index.html | wc -l)"
           echo "Con resumen: $(grep -o 'class="pub-resumen"' _site/index.html | wc -l)"
           echo "Contadores: $(grep -o 'class="valor">[0-9]*' _site/index.html | sed 's/.*>//' | tr '\n' ' ')"
           echo "Titulos:"; grep -o '<h4 class="pub-titulo">[^<]*' _site/index.html | sed 's/.*>/  - /'

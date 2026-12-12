@@ -123,7 +123,7 @@ html_publicaciones <- function(pubs, t, variantes) {
       if (!is.null(pb$citas)) span(class = "citas", paste0(t$citas, ": ", pb$citas))
     )
     con_altmetric <- !is.null(pb$doi) && pb$tipo == "articulo"
-    tags$article(class = paste("pub", if (con_altmetric) "con-altmetric"), `data-tipo` = pb$tipo,
+    tags$article(class = if (con_altmetric) "pub con-altmetric" else "pub", `data-tipo` = pb$tipo,
       span(class = paste("etiqueta", pb$tipo), t$filtros[[pb$tipo]]),
       h4(class = "pub-titulo", pb$titulo),
       p(class = "pub-autores", .resaltar_autor(pb$autores, variantes)),
