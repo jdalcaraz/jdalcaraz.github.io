@@ -77,19 +77,17 @@ html_perfil <- function(perfil, idioma, prefijo = "") {
     img(class = "foto", src = paste0(prefijo, perfil$foto), alt = perfil$nombre),
     h1(class = "nombre", perfil$nombre),
     div(class = "afiliacion",
-      img(class = "logo", src = paste0(prefijo, perfil$logo), alt = "Logo CUD"),
-      div(
-        div(perfil$departamento[[idioma]]),
-        div(strong(perfil$centro)),
-        div(class = "direccion", perfil$direccion)
-      )
+      div(perfil$departamento[[idioma]]),
+      div(strong(perfil$centro)),
+      div(class = "direccion", perfil$direccion)
     ),
     div(class = "enlaces",
       lapply(enlaces, function(e) {
         a(class = "enlace", href = e$url, target = "_blank", rel = "noopener",
           tags$i(class = paste("bi", .iconos[[e$icono]])), e$texto)
       })
-    )
+    ),
+    img(class = "logo", src = paste0(prefijo, perfil$logo), alt = "Logo CUD")
   )
 }
 
