@@ -1,0 +1,68 @@
+/*-- scss:defaults --*/
+$primary: #8FB0E0;            // azul del CUD aclarado para fondo oscuro
+$body-bg: #121820;
+$body-color: #dde3ea;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$tarjeta-bg: #1b232e;
+$borde: #2c3846;
+$texto-suave: #9aa7b6;
+
+/*-- scss:rules --*/
+// Reglas compartidas por el tema claro y el oscuro.
+
+.perfil {
+  text-align: center;
+  @media (min-width: 768px) { position: sticky; top: 5rem; }
+  .foto { width: 180px; height: 180px; border-radius: 50%; object-fit: cover;
+          border: 3px solid $primary; margin-bottom: 1rem; }
+  .nombre { font-size: 1.5rem; font-weight: 700; margin-bottom: .75rem; }
+  .afiliacion { display: flex; gap: .75rem; align-items: center; text-align: left;
+                font-size: .9rem; margin-bottom: 1rem;
+    .logo { width: 56px; height: 56px; flex-shrink: 0; }
+    .direccion { color: $texto-suave; font-size: .8rem; } }
+  .enlaces { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+  .enlace { border: 1px solid $borde; border-radius: 999px; padding: .2rem .65rem;
+            font-size: .8rem; text-decoration: none;
+    i { margin-right: .3rem; }
+    &:hover { background: $primary; color: $body-bg; border-color: $primary; } }
+}
+
+.contenido h2 { font-size: 1.3rem; font-weight: 700; border-bottom: 2px solid $primary;
+                padding-bottom: .3rem; margin-top: 2rem; }
+
+.contadores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 0;
+  .contador { background: $tarjeta-bg; border: 1px solid $borde; border-radius: 12px;
+              padding: .8rem; text-align: center; }
+  .valor { font-size: 1.8rem; font-weight: 700; color: $primary; }
+  .texto { font-size: .85rem; color: $texto-suave; } }
+
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0;
+  .filtro { border: 1px solid $primary; background: transparent; color: $primary;
+            border-radius: 999px; padding: .25rem .9rem; font-size: .9rem; cursor: pointer;
+    &.activo, &:hover { background: $primary; color: $body-bg; } } }
+
+section.anio h3 { font-size: 1.1rem; color: $texto-suave; margin: 1.5rem 0 .5rem; }
+
+.pub { background: $tarjeta-bg; border: 1px solid $borde; border-radius: 12px;
+       padding: 1rem 1.2rem; margin-bottom: .8rem;
+       box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+  .pub-titulo { font-size: 1.05rem; font-weight: 600; margin: .3rem 0; }
+  .pub-autores, .pub-fuente { margin: 0; font-size: .9rem; }
+  .pub-fuente { color: $texto-suave; }
+  .pub-resumen { margin: .5rem 0 0; font-size: .85rem; color: $texto-suave; }
+  .pub-acciones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .6rem; }
+  .boton { border: 1px solid $borde; border-radius: 8px; padding: .15rem .6rem; font-size: .8rem;
+           text-decoration: none; cursor: pointer; background: transparent; color: inherit;
+    i { margin-right: .3rem; }
+    &:hover { border-color: $primary; color: $primary; } }
+  .citas { font-size: .8rem; color: $texto-suave; }
+  details.bibtex { width: 100%;
+    summary { display: inline-block; list-style: none; }
+    pre { font-size: .75rem; margin: .5rem 0; white-space: pre-wrap; } }
+  details.bibtex:not([open]) { width: auto; }
+}
+
+.etiqueta { display: inline-block; font-size: .7rem; text-transform: uppercase; letter-spacing: .04em;
+            border-radius: 999px; padding: .05rem .55rem; background: rgba($primary, .15); color: $primary; }
+
+.nota { font-size: .8rem; color: $texto-suave; margin-top: 1.5rem; }

@@ -1,0 +1,10 @@
+---
+lang: en
+title: "Juan Diego Alcaraz Hernández"
+title-block-style: none
+---
+
+```{r}
+source(file.path(Sys.getenv("QUARTO_PROJECT_DIR", ".."), "R", "sitio.R"), encoding = "UTF-8")
+construir_web("en", prefijo = "../")
+```

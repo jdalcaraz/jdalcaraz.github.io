@@ -1,0 +1,43 @@
+# Textos de la web en los dos idiomas.
+# ⚠ "intereses" es un BORRADOR basado en la página "About me" del blog y en
+#   las palabras clave de ORCID. Pendiente de revisión por Juan Diego.
+es:
+  titulo_intereses: "Intereses de investigación"
+  intereses: |
+    Utilizo los peces como sistema modelo para estudiar la ecología de los ríos mediterráneos:
+    la dinámica de sus poblaciones y su relación con el hábitat a distintas escalas
+    (macro-, meso- y microhábitat). Combino el trabajo de campo con la estadística ecológica
+    y la modelización (modelos aditivos generalizados, random forest, lógica difusa y redes
+    neuronales) para apoyar la conservación y la gestión de los ecosistemas fluviales.
+  titulo_formacion: "Formación"
+  formacion:
+    - "Doctor en Ingeniería Hidráulica y Medio Ambiente, Universidad Politécnica de Valencia (2011)"
+    - "Licenciado en Ciencias Ambientales, Universidad Politécnica de Valencia (2004)"
+    - "Ingeniero Técnico Forestal, Universidad Politécnica de Valencia (1999)"
+  titulo_publicaciones: "Publicaciones"
+  filtros: {todos: "Todos", articulo: "Artículos", congreso: "Congresos", libro: "Libro", datos: "Datos"}
+  contadores: {articulo: "Artículos", congreso: "Congresos", citas: "Citas"}
+  citas: "Citas"
+  copiar: "Copiar"
+  copiado: "¡Copiado!"
+  pie_citas: "Citas según OpenAlex; pueden diferir de Google Scholar."
+en:
+  titulo_intereses: "Research interests"
+  intereses: |
+    I use fishes as model systems to study the ecology of Mediterranean rivers: population
+    dynamics and their relationship with habitat at different scales (macro-, meso- and
+    microhabitat). I combine fieldwork with ecological statistics and modelling (generalized
+    additive models, random forests, fuzzy logic and artificial neural networks) to support
+    the conservation and management of river ecosystems.
+  titulo_formacion: "Education"
+  formacion:
+    - "PhD in Hydraulic and Environmental Engineering, Universidad Politécnica de Valencia (2011)"
+    - "Degree in Environmental Sciences, Universidad Politécnica de Valencia (2004)"
+    - "Technical Forestry Engineer, Universidad Politécnica de Valencia (1999)"
+  titulo_publicaciones: "Publications"
+  filtros: {todos: "All", articulo: "Journal articles", congreso: "Conferences", libro: "Book", datos: "Data"}
+  contadores: {articulo: "Articles", congreso: "Conferences", citas: "Citations"}
+  citas: "Citations"
+  copiar: "Copy"
+  copiado: "Copied!"
+  pie_citas: "Citation counts from OpenAlex; they may differ from Google Scholar."

@@ -1,0 +1,107 @@
+# Descarga y guarda en caché los metadatos de cada DOI.
+# Fuentes:
+#   - doi.org (negociación de contenido): metadatos CSL-JSON y BibTeX
+#     oficiales de la editorial (Crossref) o del repositorio (DataCite).
+#   - OpenAlex (api.openalex.org): número de citas, resumen si la editorial
+#     no lo da y enlace legal a PDF en acceso abierto.
+# Si una descarga falla se usa la última copia guardada en caché.
+
+`%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a
+
+.peticion <- function(url, accept = NULL, consulta = list()) {
+  req <- httr2::request(url) |>
+    httr2::req_user_agent("portafolio-academico-quarto (R httr2)") |>
+    httr2::req_timeout(30) |>
+    httr2::req_retry(max_tries = 3)
+  if (!is.null(accept)) req <- httr2::req_headers(req, Accept = accept)
+  if (length(consulta)) req <- httr2::req_url_query(req, !!!consulta)
+  httr2::req_perform(req)
+}
+
+.fichero_cache <- function(doi, dir_cache) {
+  file.path(dir_cache, paste0(gsub("[^A-Za-z0-9]+", "_", tolower(doi)), ".rds"))
+}
+
+.sin_etiquetas <- function(x) {
+  if (is.null(x)) return(NULL)
+  x <- gsub("<[^>]+>", " ", x)
+  x <- gsub("\\s+", " ", x)
+  trimws(x)
+}
+
+.resumen_openalex <- function(indice) {
+  if (is.null(indice) || length(indice) == 0) return(NULL)
+  pos <- unlist(indice, use.names = FALSE)
+  palabras <- rep(names(indice), lengths(indice))
+  paste(palabras[order(pos)], collapse = " ")
+}
+
+descargar_metadatos <- function(doi) {
+  url_doi <- paste0("https://doi.org/", doi)
+
+  csl <- .peticion(url_doi, accept = "application/vnd.citationstyles.csl+json") |>
+    httr2::resp_body_json(simplifyVector = FALSE)
+
+  bib <- tryCatch(
+    .peticion(url_doi, accept = "application/x-bibtex") |> httr2::resp_body_string(),
+    error = function(e) NULL
+  )
+
+  clave <- Sys.getenv("OPENALEX_API_KEY")  # opcional: las consultas por DOI son gratuitas
+  oa <- tryCatch(
+    .peticion(paste0("https://api.openalex.org/works/doi:", doi),
+              consulta = if (nzchar(clave)) list(api_key = clave) else list()) |>
+      httr2::resp_body_json(simplifyVector = FALSE),
+    error = function(e) NULL
+  )
+
+  autores <- vapply(csl$author %||% list(), function(a) {
+    if (!is.null(a$literal)) return(a$literal)
+    iniciales <- paste(substr(strsplit(a$given %||% "", "[ .-]+")[[1]], 1, 1), collapse = "")
+    trimws(paste(a$family %||% "", iniciales))
+  }, character(1))
+
+  partes_fecha <- csl$issued$`date-parts`[[1]] %||% csl$published$`date-parts`[[1]]
+  titulo <- csl$title; if (is.list(titulo)) titulo <- titulo[[1]]
+  revista <- csl$`container-title`; if (is.list(revista)) revista <- revista[[1]] %||% NULL
+  if (is.null(revista) || !nzchar(revista)) revista <- csl$publisher
+
+  resumen <- .sin_etiquetas(csl$abstract) %||%
+    .resumen_openalex(oa$abstract_inverted_index)
+
+  pdf <- NULL
+  if (isTRUE(oa$open_access$is_oa)) pdf <- oa$best_oa_location$pdf_url
+
+  list(
+    doi = doi,
+    anio = as.integer(partes_fecha[[1]] %||% NA),
+    autores = paste(autores, collapse = ", "),
+    titulo = .sin_etiquetas(titulo),
+    revista = revista,
+    volumen = csl$volume,
+    numero = csl$issue,
+    paginas = csl$page %||% csl$`article-number`,
+    resumen = resumen,
+    bibtex = bib,
+    citas = oa$cited_by_count,
+    pdf = pdf,
+    descargado = Sys.time()
+  )
+}
+
+obtener_metadatos <- function(doi, dir_cache, dias_validez = 7) {
+  dir.create(dir_cache, showWarnings = FALSE, recursive = TRUE)
+  f <- .fichero_cache(doi, dir_cache)
+  previo <- if (file.exists(f)) readRDS(f) else NULL
+  if (!is.null(previo) &&
+      difftime(Sys.time(), previo$descargado, units = "days") < dias_validez) {
+    return(previo)
+  }
+  nuevo <- tryCatch(descargar_metadatos(doi), error = function(e) {
+    warning("No se pudieron descargar los metadatos de ", doi, ": ", conditionMessage(e))
+    NULL
+  })
+  if (is.null(nuevo)) return(previo)
+  saveRDS(nuevo, f)
+  nuevo
+}

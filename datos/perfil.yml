@@ -1,0 +1,23 @@
+# Datos de la columna de perfil (fuente: mensajes de Juan Diego, 2026-12-12)
+nombre: "Dr. Juan Diego Alcaraz Hernández"
+foto: "img/foto.jpg"
+logo: "img/logo_cud.png"
+departamento:
+  es: "Departamento de Ciencias Aplicadas"
+  en: "Department of Applied Sciences"
+centro: "Centro Universitario de la Defensa - Academia General del Aire y del Espacio"
+direccion: "C/Coronel López Peña s/n, C.P. 30720, Santiago de la Ribera (Murcia)"
+email: "juandiego.alcaraz@cud.upct.es"
+web_centro: "http://www.cud.upct.es"
+# Nombres con los que aparece como autor (se ponen en negrita en las citas)
+variantes_autor:
+  - "Alcaraz-Hernández"
+  - "Alcaraz‐Hernández"
+  - "Alcaraz Hernández"
+  - "Alcaraz-Hernandez"
+enlaces:
+  - {icono: "orcid", texto: "ORCID", url: "https://orcid.org/0000-0002-6885-6695"}
+  - {icono: "scholar", texto: "Google Scholar", url: "https://scholar.google.es/citations?user=SxeNceIAAAAJ"}
+  - {icono: "researchgate", texto: "ResearchGate", url: "https://www.researchgate.net/profile/Juan_Alcaraz-Hernandez"}
+  - {icono: "linkedin", texto: "LinkedIn", url: "https://www.linkedin.com/in/juan-diego-alcaraz-hern%C3%A1ndez-55588152/"}
+  - {icono: "github", texto: "GitHub", url: "https://github.com/jdalcaraz"}

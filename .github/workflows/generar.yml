@@ -1,0 +1,32 @@
+# Genera la web con Quarto + R en GitHub (sin necesidad de R en tu ordenador).
+# Se ejecuta en cada cambio de la rama main o a mano desde la pestaña "Actions".
+# Resultado: un archivo descargable "web" con la carpeta _site (NO publica nada).
+name: Generar web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Instalar paquetes de R
+        run: Rscript -e 'install.packages(c("rmarkdown", "knitr", "htmltools", "yaml", "httr2"))'
+
+      - name: Generar la web
+        run: quarto render
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: _site

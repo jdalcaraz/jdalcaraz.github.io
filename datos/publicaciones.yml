@@ -1,0 +1,137 @@
+# Publicaciones de Juan Diego Alcaraz-Hernández
+# ------------------------------------------------------------------
+# - Si un trabajo tiene DOI, basta con poner `doi` y `tipo`: autores,
+#   título, revista, año, resumen, citas y BibTeX se descargan solos
+#   al generar la web (doi.org + OpenAlex).
+# - Si NO tiene DOI, hay que rellenar los campos a mano.
+# - tipo: articulo | congreso | libro | datos
+# - Fuentes: ORCID 0000-0002-6885-6695 (DOIs) y página "Publications"
+#   del blog juandiegoalcaraz.wordpress.com (trabajos sin DOI),
+#   consultadas el 2026-12-12. Textos sin DOI copiados tal cual del blog.
+# ------------------------------------------------------------------
+
+# ---- Artículos con DOI (ORCID) ----
+- {tipo: articulo, doi: "10.3390/ani14101502"}
+- {tipo: articulo, doi: "10.3390/su16073075"}
+- {tipo: articulo, doi: "10.1007/s10531-024-02828-7"}
+- {tipo: articulo, doi: "10.1016/j.jenvman.2024.120043"}
+- {tipo: articulo, doi: "10.1002/rra.4095"}
+- {tipo: articulo, doi: "10.1186/s13071-020-04077-3"}
+- {tipo: articulo, doi: "10.1111/faf.12373"}
+- {tipo: articulo, doi: "10.1111/ddi.12895"}
+- {tipo: articulo, doi: "10.1016/j.scitotenv.2018.05.227"}
+- {tipo: articulo, doi: "10.1080/24705357.2016.1276417"}
+- {tipo: articulo, doi: "10.1016/j.limno.2016.09.004"}
+- {tipo: articulo, doi: "10.1016/j.scitotenv.2017.06.025"}
+- {tipo: articulo, doi: "10.1111/jai.13025"}
+- {tipo: articulo, doi: "10.1016/j.ecolmodel.2016.10.006"}
+- {tipo: articulo, doi: "10.1016/j.ecolmodel.2015.04.025"}
+- {tipo: articulo, doi: "10.1111/jai.12625"}
+- {tipo: articulo, doi: "10.1002/rra.1598"}
+- {tipo: articulo, doi: "10.1016/j.scitotenv.2012.07.093"}
+- {tipo: articulo, doi: "10.1016/j.envsoft.2010.12.001"}
+
+# ---- Artículos sin DOI (blog) ----
+- tipo: articulo
+  anio: 2011
+  autores: "Alcaraz-Hernández JD, Martínez-Capel F, Peredo-Parada M, Hernández-Mascarell AB"
+  titulo: "Mesohabitat heterogeneity in four Mediterranean streams of the Jucar river basin (eastern Spain)"
+  fuente: "Limnetica 30: 363-378"
+- tipo: articulo
+  anio: 2007
+  autores: "Alcaraz-Hernández JD, Martínez-Capel F, Peredo M, Hernández-Mascarell AB"
+  titulo: "Relación entre densidades y biomasas de Salmo trutta fario y mediciones del mesohábitat en tramos trucheros de la comunidad valenciana"
+  fuente: "Limnetica 26: 159-167"
+
+# ---- Datos (ORCID) ----
+- {tipo: datos, doi: "10.6084/m9.figshare.23500512"}
+
+# ---- Libro (blog) ----
+- tipo: libro
+  anio: 2011
+  autores: "Alcaraz-Hernández JD"
+  titulo: "Estado de las poblaciones de trucha en los ríos de la Comunidad Valenciana y caracterización de sus hábitats"
+  fuente: "Polytechnic University of Valencia. Department of Hydraulic and Environmental Engineering. ISBN: 978-84-8363-807-1"
+  url: "http://hdl.handle.net/10251/14271"
+
+# ---- Comunicaciones a congresos (blog) ----
+- tipo: congreso
+  anio: 2015
+  autores: "Muñoz-Mas R, Soares Costa R, Alcaraz-Hernández JD, Martínez-Capel F"
+  titulo: "Modelling interspecific habitat competition between native and translocated fish species in a Mediterranean river"
+  fuente: "II Congreso Ibérico de Restauración Fluvial RESTAURARÍOS. Pamplona (Spain). ISBN: 978-84-606-9015-3"
+- tipo: congreso
+  anio: 2014
+  autores: "Muñoz-Mas R, Martínez-Capel F, Alcaraz-Hernández JD, Mouton AM"
+  titulo: "Multilayer Perceptron Ensembles (MLP ensembles) in species distribution models"
+  fuente: "10th International Symposium on Ecohydraulics (ISE). June 23-27, Trondheim (Norway)"
+- tipo: congreso
+  anio: 2014
+  autores: "Muñoz-Mas R, Alcaraz-Hernández JD, Martínez-Capel F"
+  titulo: "Multilayer Perceptron Ensambles (MLP Ensembles) in modelling microhabitat suitability for freshwater fish"
+  fuente: "ESTYLF. XVII Congreso Español sobre tecnologías y lógica fuzzy. Zaragoza (Spain). ISBN: 978-84-15688-76-1"
+- tipo: congreso
+  anio: 2012
+  autores: "Olaya-Marín EJ, Martínez-Capel F, Alcaraz-Hernández JD, Soares Costa R"
+  titulo: "Modelación de la riqueza de peces para la restauración de ríos"
+  fuente: "I Congreso Nacional de Ingeniería Aplicada. Ibagué (Colombia). ISBN: 2322-9632"
+- tipo: congreso
+  anio: 2012
+  autores: "Vezza P, Martinez-Capel F, Muñoz-Mas R, Alcaraz-Hernández JD, Comoglio C"
+  titulo: "Habitat suitability modeling with Random Forest as a tool for fish conservation in Mediterranean rivers"
+  fuente: "9th International Symposium on Ecohydraulics (ISE). Vienna (Austria). ISBN: 978-3-200-02862-3"
+- tipo: congreso
+  anio: 2012
+  autores: "Olaya-Marín EJ, Martínez-Capel F, Alcaraz-Hernández JD"
+  titulo: "Influence of habitat degradation and invasive species on the native fish diversity in Mediterranean rivers"
+  fuente: "9th International Symposium on Ecohydraulics (ISE). Vienna (Austria). ISBN: 978-3-200-02862-3"
+- tipo: congreso
+  anio: 2012
+  autores: "Olaya-Marín EJ, Martínez-Capel F, Alcaraz-Hernández JD"
+  titulo: "Modelling the importance of biological and habitat variables for the ecological restoration of rivers (Júcar River Basin, Spain)"
+  fuente: "3rd SCARCE International Conference: bridging toxicants, stressors and risk-based management under water scarcity. Valencia (Spain). ISBN: 978-84-937882-5-4"
+- tipo: congreso
+  anio: 2011
+  autores: "Olaya-Marín EJ, Martínez-Capel F, Alcaraz-Hernández JD, Soares Costa R"
+  titulo: "Modelación de la riqueza de peces nativos para simular medidas de mitigación en tramos de ríos alterados"
+  fuente: "I Congreso Ibérico de Restauración Fluvial RESTAURARÍOS. León (Spain). ISBN: 978-84-694-9905-4"
+- tipo: congreso
+  anio: 2011
+  autores: "Olaya Marín EJ, Martínez-Capel F, Alcaraz-Hernández JD, Costa R"
+  titulo: "Simulating habitat restoration actions: a machine learning approach"
+  fuente: "Integrated modelling and monitoring at different river basin scale. SCARCE 2nd annual conference. Madrid (Spain). ISBN: 978-84-937882-4-7"
+- tipo: congreso
+  anio: 2011
+  autores: "Olaya-Marín EJ, Martínez-Capel F, Muñoz-Mas R, Alcaraz-Hernández JD, Costa R, Garófano-Gómez V"
+  titulo: "Sensitivity of native fish richness to environmental variables in three Mediterranean streams using artificial neural networks"
+  fuente: "7th Symposium of the European Freshwater Sciences. Girona (Spain). ISBN: 978-84-937882-2-3"
+- tipo: congreso
+  anio: 2011
+  autores: "Olaya-Marín EJ, Martínez-Capel F, Muñoz-Mas R, Alcaraz-Hernández JD, Garófano-Gómez V, Soares R"
+  titulo: "Predicting native fish richness in three Mediterranean river basins using artificial neural networks"
+  fuente: "EUROMECH Colloquium 523. Ecohydraulics: linkages between hydraulics, morphodynamics and ecological processes in rivers. June 15-17, Maison des Sciences de l’Homme, Clemont-Ferrand (France). ISBN 9-782845-165298"
+- tipo: congreso
+  anio: 2010
+  autores: "Costa R, Martínez-Capel F, Muñoz-Mas R, Alcaraz-Hernández JD, Hernández-Mascarell A, Garófano-Gómez V"
+  titulo: "Relations between mesohabitat features and abundance of the endangered Júcar nase, in the Júcar River basin, Spain"
+  fuente: "8th International Symposium on Ecohydraulics, 894-899. September 12-16, COEX, Seoul (Korea)"
+- tipo: congreso
+  anio: 2010
+  autores: "Martínez-Capel F, Costa R, Muñoz-Mas R, Alcaraz-Hernández JD, Hernández-Mascarell A"
+  titulo: "Effects of dam operation on the endangered Júcar nase, Parachondrostoma arrigonis, related to mesohabitats, microhabitat availability and water temperature regime, in the river Cabriel (Spain)"
+  fuente: "European Geosciences Union. Vol. 12, EGU2010-12854, General Assembly. Vienna (Austria)"
+- tipo: congreso
+  anio: 2009
+  autores: "Alcaraz-Hernández JD, Martínez-Capel F, Arenas Sáez M, Garófano-Gómez V"
+  titulo: "Relationships between mesohabitat characteristics and brown trout populations in mediterranean streams (Comunidad Valenciana, Spain)"
+  fuente: "Universidad de Concepción. 7th International Symposium on Ecohydraulics. Concepción de Chile (Chile). ISBN 978-981-08-2100-5"
+- tipo: congreso
+  anio: 2009
+  autores: "Peredo-Parada M, Martínez-Capel F, Alcaraz-Hernández JD, Bargay M"
+  titulo: "Potential Geographical Distribution of Two Endemic Freshwater Fishes (P. Gillissi and D. Camposensis) of Chile"
+  fuente: "Universidad de Concepción. 7th International Symposium on Ecohydraulics. Concepción de Chile (Chile). ISBN 978-981-08-2100-5"
+- tipo: congreso
+  anio: 2009
+  autores: "Mouton AM, Martínez-Capel F, Alcaraz-Hernández JD, De Baets B, Goethals PLM"
+  titulo: "Consistency of fish habitat preferences across different Spanish rivers"
+  fuente: "University of Concepción. 7th International Symposium on Ecohydraulics. Concepción de Chile (Chile). ISBN 978-981-08-2100-5"

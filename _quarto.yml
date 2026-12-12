@@ -1,0 +1,34 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - img/
+    - js/
+
+website:
+  title: "Juan Diego Alcaraz Hernández"
+  site-url: "https://jdalcaraz.github.io"
+  navbar:
+    right:
+      - text: "ES"
+        href: index.qmd
+      - text: "EN"
+        href: en/index.qmd
+  page-footer:
+    center: "© Juan Diego Alcaraz Hernández · Hecho con Quarto y R"
+
+format:
+  html:
+    theme:
+      light: [cosmo, estilos/claro.scss]
+      dark: [cosmo, estilos/oscuro.scss]
+    page-layout: full
+    toc: false
+    include-in-header:
+      text: |
+        <script type="text/javascript" src="https://embed.altmetric.com/assets/embed.js"></script>
+
+execute:
+  echo: false
+  warning: false
+  message: false
