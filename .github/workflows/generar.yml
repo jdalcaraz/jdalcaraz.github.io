@@ -1,12 +1,22 @@
-# Genera la web con Quarto + R en GitHub (sin necesidad de R en tu ordenador).
+# Genera la web con Quarto + R en GitHub (sin necesidad de R en tu ordenador)
+# y la publica en GitHub Pages (https://jdalcaraz.github.io).
 # Se ejecuta en cada cambio de la rama main o a mano desde la pestaña "Actions".
-# Resultado: un archivo descargable "web" con la carpeta _site (NO publica nada).
-name: Generar web
+# Requisito: Settings > Pages > Source = "GitHub Actions".
+name: Generar y publicar web
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   generar:
@@ -43,7 +53,18 @@ jobs:
           echo "Revistas:"; grep -o '<p class="pub-fuente"><em>[^<]*' _site/index.html | sed 's/.*<em>/  - /' | sort | uniq -c
           ls datos/cache | wc -l | xargs echo "DOIs descargados:"
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
         with:
-          name: web
           path: _site
+
+  publicar:
+    needs: generar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v5

@@ -27,12 +27,10 @@ y vuelve a generar la web.
 - Citas: OpenAlex. BibTeX y datos del artículo: doi.org (editorial). Resumen: primeras frases del oficial, sin modificar.
 - Sin botón de PDF (decisión del 2026-12-12).
 - Badge de Altmetric: solo en artículos con DOI y con menciones.
-- Todavía NO está en GitHub. Se publicará en `jdalcaraz.github.io` solo con tu permiso.
+- Publicada en https://jdalcaraz.github.io (repositorio público, GitHub Pages).
 
-## Generarla en GitHub (sin R en tu ordenador)
-Cada vez que se sube un cambio a la rama `main`, GitHub genera la web
-(`.github/workflows/generar.yml`). Para verla:
-1. En el repositorio, pestaña **Actions** → la última ejecución "Generar web".
-2. Abajo, en **Artifacts**, descarga `web` (un zip).
-3. Descomprímelo y abre `index.html` con el navegador.
-Esto no publica nada: el repositorio es privado y la web no está en internet.
+## Generarla y publicarla en GitHub (sin R en tu ordenador)
+Cada vez que se sube un cambio a la rama `main`, GitHub genera la web y la
+publica en https://jdalcaraz.github.io (`.github/workflows/generar.yml`).
+Requisito (una sola vez): Settings → Pages → Source = **GitHub Actions**.
+Para ver cómo fue: pestaña **Actions** → última ejecución "Generar y publicar web".
