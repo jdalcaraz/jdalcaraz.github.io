@@ -1,14 +1,9 @@
 # Textos de la web en los dos idiomas.
-# ⚠ "intereses" es un BORRADOR basado en la página "About me" del blog y en
-#   las palabras clave de ORCID. Pendiente de revisión por Juan Diego.
+# "intereses" (sección Biografía): texto en español dado por Juan Diego el 2026-12-13, copiado tal cual.
 es:
-  titulo_intereses: "Intereses de investigación"
-  intereses: |
-    Utilizo los peces como sistema modelo para estudiar la ecología de los ríos mediterráneos:
-    la dinámica de sus poblaciones y su relación con el hábitat a distintas escalas
-    (macro-, meso- y microhábitat). Combino el trabajo de campo con la estadística ecológica
-    y la modelización (modelos aditivos generalizados, random forest, lógica difusa y redes
-    neuronales) para apoyar la conservación y la gestión de los ecosistemas fluviales.
+  titulo_intereses: "Biografía"
+  intereses: >-
+    Soy profesor asociado en el Departamento de Ciencias Aplicadas del Centro Universitario de la Defensa. Como investigador posdoctoral en ecología acuática, he trabajado en el Instituto de Investigación para la Gestión Integrada de Zonas Costeras (Universitat Politècnica de València), en el Instituto de Ecología Acuática (Universitat de Girona). También trabajé en el Departamento de Planificación y Gestión Hídrica de la empresa pública Tragsatec. Mi experiencia incluye dinámica de poblaciones y modelado de la distribución de especies en ecosistemas fluviales. Actualmente investigo la biogeografía y las presiones humanas sobre los sistemas de agua dulce, combinando análisis estadísticos, experimentos de campo y modelos de simulación basados en procesos.
   titulo_formacion: "Formación"
   formacion:
     - "Doctor en Ingeniería Hidráulica y Medio Ambiente, Universidad Politécnica de Valencia (2011)"
@@ -22,13 +17,10 @@ es:
   copiado: "¡Copiado!"
   pie_citas: "Citas según OpenAlex; pueden diferir de Google Scholar."
 en:
-  titulo_intereses: "Research interests"
-  intereses: |
-    I use fishes as model systems to study the ecology of Mediterranean rivers: population
-    dynamics and their relationship with habitat at different scales (macro-, meso- and
-    microhabitat). I combine fieldwork with ecological statistics and modelling (generalized
-    additive models, random forests, fuzzy logic and artificial neural networks) to support
-    the conservation and management of river ecosystems.
+  titulo_intereses: "Biography"
+  # ⚠ Traducción de Claude del texto en español de Juan Diego (2026-12-13), pendiente de revisión.
+  intereses: >-
+    I am an associate professor in the Department of Applied Sciences at the Centro Universitario de la Defensa. As a postdoctoral researcher in aquatic ecology, I have worked at the Research Institute for Integrated Management of Coastal Areas (Universitat Politècnica de València) and at the Institute of Aquatic Ecology (Universitat de Girona). I also worked in the Department of Water Planning and Management of the public company Tragsatec. My experience includes population dynamics and species distribution modelling in river ecosystems. I currently study the biogeography of freshwater systems and the human pressures on them, combining statistical analyses, field experiments and process-based simulation models.
   titulo_formacion: "Education"
   formacion:
     - "PhD in Hydraulic and Environmental Engineering, Universidad Politécnica de Valencia (2011)"

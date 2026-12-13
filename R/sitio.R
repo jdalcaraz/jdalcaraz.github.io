@@ -156,7 +156,7 @@ construir_web <- function(idioma = "es", prefijo = "") {
   div(class = "grid",
     div(class = "g-col-12 g-col-md-4", html_perfil(perfil, idioma, prefijo)),
     div(class = "g-col-12 g-col-md-8 contenido",
-      tags$section(id = "intereses", h2(t$titulo_intereses), p(t$intereses)),
+      tags$section(id = "biografia", h2(t$titulo_intereses), p(t$intereses)),
       tags$section(id = "formacion", h2(t$titulo_formacion),
                    tags$ul(lapply(t$formacion, tags$li))),
       html_contadores(pubs, t),
