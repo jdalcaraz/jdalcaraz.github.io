@@ -101,19 +101,19 @@ descargar_metadatos <- function(doi) {
     error = function(e) NULL
   )
 
-  autores <- vapply(csl$author %||% list(), function(a) {
+  autores <- vapply(csl[["author"]] %||% list(), function(a) {
     if (!is.null(a$literal)) return(a$literal)
     iniciales <- paste(substr(strsplit(a$given %||% "", "[ .-]+")[[1]], 1, 1), collapse = "")
     trimws(paste(a$family %||% "", iniciales))
   }, character(1))
 
-  partes_fecha <- csl$issued$`date-parts`[[1]] %||% csl$published$`date-parts`[[1]]
-  titulo <- csl$title; if (is.list(titulo)) titulo <- titulo[[1]]
-  revista <- csl$`container-title`; if (is.list(revista)) revista <- revista[[1]] %||% NULL
-  if (is.null(revista) || !nzchar(revista)) revista <- csl$publisher
+  partes_fecha <- csl[["issued"]]$`date-parts`[[1]] %||% csl[["published"]]$`date-parts`[[1]]
+  titulo <- csl[["title"]]; if (is.list(titulo)) titulo <- titulo[[1]]
+  revista <- csl[["container-title"]]; if (is.list(revista)) revista <- revista[[1]] %||% NULL
+  if (is.null(revista) || !nzchar(revista)) revista <- csl[["publisher"]]
   revista <- .sin_etiquetas(revista)
 
-  resumen <- .sin_etiquetas(csl$abstract) %||%
+  resumen <- .sin_etiquetas(csl[["abstract"]]) %||%
     .resumen_openalex(oa$abstract_inverted_index)
 
   citantes <- tryCatch(.citantes(oa$id, clave), error = function(e) {
@@ -130,9 +130,9 @@ descargar_metadatos <- function(doi) {
     autores = paste(autores, collapse = ", "),
     titulo = .sin_etiquetas(titulo),
     revista = revista,
-    volumen = csl$volume,
-    numero = csl$issue,
-    paginas = csl$page %||% csl$`article-number`,
+    volumen = csl[["volume"]],
+    numero = csl[["issue"]],  # [[ ]] exacto: `$` confundía "issue" con "issued" (la fecha)
+    paginas = csl[["page"]] %||% csl[["article-number"]],
     resumen = resumen,
     bibtex = bib,
     citas = oa$cited_by_count,
