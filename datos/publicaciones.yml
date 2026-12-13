@@ -32,7 +32,8 @@
 - {tipo: articulo, doi: "10.1016/j.ecolmodel.2016.10.006", revista: "Ecological Modelling"}
 - {tipo: articulo, doi: "10.1016/j.ecolmodel.2015.04.025", revista: "Ecological Modelling"}
 - {tipo: articulo, doi: "10.1111/jai.12625", revista: "Journal of Applied Ichthyology"}
-- {tipo: articulo, doi: "10.1002/rra.1598", revista: "River Research and Applications"}
+# Título del blog: la editorial/OpenAlex lo dan en MAYÚSCULAS (pedido por Juan Diego, 2026-12-13)
+- {tipo: articulo, doi: "10.1002/rra.1598", revista: "River Research and Applications", titulo: "Habitat suitability modelling at mesohabitat scale and effects of dam operation on the endangered Júcar nase, Parachondrostoma arrigonis (River Cabriel, Spain)"}
 - {tipo: articulo, doi: "10.1016/j.scitotenv.2012.07.093", revista: "Science of The Total Environment"}
 - {tipo: articulo, doi: "10.1016/j.envsoft.2010.12.001", revista: "Environmental Modelling and Software"}
 

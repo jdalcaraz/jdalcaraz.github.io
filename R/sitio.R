@@ -52,6 +52,7 @@ preparar_publicaciones <- function(dias_validez = 7) {
         m <- list(doi = p$doi, titulo = p$doi, anio = p$anio %||% NA_integer_)
       }
       if (!is.null(p$revista)) m$revista <- p$revista
+      if (!is.null(p$titulo)) m$titulo <- p$titulo  # título corregido a mano (p. ej., si la editorial lo da en mayúsculas)
       fuente <- paste0(
         if (!is.null(m$revista)) paste0("<em>", htmlEscape(m$revista), "</em>") else "",
         if (!is.null(m$volumen)) paste0(" ", htmlEscape(m$volumen)) else "",
@@ -168,7 +169,8 @@ construir_web <- function(idioma = "es", prefijo = "") {
   div(class = "grid",
     div(class = "g-col-12 g-col-md-4", html_perfil(perfil, idioma, prefijo)),
     div(class = "g-col-12 g-col-md-8 contenido",
-      tags$section(id = "biografia", h2(t$titulo_intereses), p(t$intereses)),
+      tags$section(id = "biografia", h2(t$titulo_intereses),
+                   lapply(strsplit(t$intereses, "\n+")[[1]], p)),  # un párrafo por línea en blanco
       tags$section(id = "formacion", h2(t$titulo_formacion),
                    tags$ul(lapply(t$formacion, tags$li))),
       html_contadores(pubs, t),
