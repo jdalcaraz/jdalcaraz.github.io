@@ -51,6 +51,11 @@
 # ---- Datos (ORCID) ----
 - {tipo: datos, doi: "10.6084/m9.figshare.23500512"}
 
+# ---- Capítulo de libro (dado por Juan Diego 2026-12-13; DOI comprobado en DataCite) ----
+- tipo: libro
+  doi: "10.20350/digitalCSIC/12539"
+  revista: "Enciclopedia Virtual de los Vertebrados Españoles. CSIC-Museo Nacional de Ciencias Naturales (MNCN)"
+
 # ---- Libro (blog) ----
 - tipo: libro
   anio: 2011

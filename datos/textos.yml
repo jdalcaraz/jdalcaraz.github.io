@@ -10,7 +10,7 @@ es:
     - "Licenciado en Ciencias Ambientales, Universidad Politécnica de Valencia (2004)"
     - "Ingeniero Técnico Forestal, Universidad Politécnica de Valencia (1999)"
   titulo_publicaciones: "Publicaciones"
-  filtros: {todos: "Todos", articulo: "Artículos", congreso: "Congresos", libro: "Libro", datos: "Datos"}
+  filtros: {todos: "Todos", articulo: "Artículos", congreso: "Congresos", libro: "Libros y capítulos", datos: "Datos"}
   contadores: {articulo: "Artículos", congreso: "Congresos", citas: "Citas"}
   citas: "Citas"
   titulo_citantes: "Trabajos que citan este artículo (según OpenAlex):"
@@ -28,7 +28,7 @@ en:
     - "Degree in Environmental Sciences, Universidad Politécnica de Valencia (2004)"
     - "Technical Forestry Engineer, Universidad Politécnica de Valencia (1999)"
   titulo_publicaciones: "Publications"
-  filtros: {todos: "All", articulo: "Journal articles", congreso: "Conferences", libro: "Book", datos: "Data"}
+  filtros: {todos: "All", articulo: "Journal articles", congreso: "Conferences", libro: "Books and chapters", datos: "Data"}
   contadores: {articulo: "Articles", congreso: "Conferences", citas: "Citations"}
   citas: "Citations"
   titulo_citantes: "Works citing this article (according to OpenAlex):"
