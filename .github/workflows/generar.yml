@@ -34,6 +34,7 @@ jobs:
           echo "Con resumen: $(grep -o 'class="pub-resumen"' _site/index.html | wc -l)"
           echo "Contadores: $(grep -o 'class="valor">[0-9]*' _site/index.html | sed 's/.*>//' | tr '\n' ' ')"
           echo "Titulos:"; grep -o '<h4 class="pub-titulo">[^<]*' _site/index.html | sed 's/.*>/  - /'
+          echo "Revistas:"; grep -o '<p class="pub-fuente"><em>[^<]*' _site/index.html | sed 's/.*<em>/  - /' | sort | uniq -c
           ls datos/cache | wc -l | xargs echo "DOIs descargados:"
 
       - uses: actions/upload-artifact@v7

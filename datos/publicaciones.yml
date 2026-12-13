@@ -1,5 +1,7 @@
 # Publicaciones de Juan Diego Alcaraz-Hernández
 # ------------------------------------------------------------------
+# - `revista` (opcional) sustituye al nombre que da la editorial; en los
+#   artículos se ha copiado de ORCID (2026-12-13) a petición de Juan Diego.
 # - Si un trabajo tiene DOI, basta con poner `doi` y `tipo`: autores,
 #   título, revista, año, resumen, citas y BibTeX se descargan solos
 #   al generar la web (doi.org + OpenAlex).
@@ -11,25 +13,25 @@
 # ------------------------------------------------------------------
 
 # ---- Artículos con DOI (ORCID) ----
-- {tipo: articulo, doi: "10.3390/ani14101502"}
-- {tipo: articulo, doi: "10.3390/su16073075"}
-- {tipo: articulo, doi: "10.1007/s10531-024-02828-7"}
-- {tipo: articulo, doi: "10.1016/j.jenvman.2024.120043"}
-- {tipo: articulo, doi: "10.1002/rra.4095"}
-- {tipo: articulo, doi: "10.1186/s13071-020-04077-3"}
-- {tipo: articulo, doi: "10.1111/faf.12373"}
-- {tipo: articulo, doi: "10.1111/ddi.12895"}
-- {tipo: articulo, doi: "10.1016/j.scitotenv.2018.05.227"}
-- {tipo: articulo, doi: "10.1080/24705357.2016.1276417"}
-- {tipo: articulo, doi: "10.1016/j.limno.2016.09.004"}
-- {tipo: articulo, doi: "10.1016/j.scitotenv.2017.06.025"}
-- {tipo: articulo, doi: "10.1111/jai.13025"}
-- {tipo: articulo, doi: "10.1016/j.ecolmodel.2016.10.006"}
-- {tipo: articulo, doi: "10.1016/j.ecolmodel.2015.04.025"}
-- {tipo: articulo, doi: "10.1111/jai.12625"}
-- {tipo: articulo, doi: "10.1002/rra.1598"}
-- {tipo: articulo, doi: "10.1016/j.scitotenv.2012.07.093"}
-- {tipo: articulo, doi: "10.1016/j.envsoft.2010.12.001"}
+- {tipo: articulo, doi: "10.3390/ani14101502", revista: "Animals"}
+- {tipo: articulo, doi: "10.3390/su16073075", revista: "Sustainability"}
+- {tipo: articulo, doi: "10.1007/s10531-024-02828-7", revista: "Biodiversity and Conservation"}
+- {tipo: articulo, doi: "10.1016/j.jenvman.2024.120043", revista: "Journal of Environmental Management"}
+- {tipo: articulo, doi: "10.1002/rra.4095", revista: "River Research and Applications"}
+- {tipo: articulo, doi: "10.1186/s13071-020-04077-3", revista: "Parasites & Vectors"}
+- {tipo: articulo, doi: "10.1111/faf.12373", revista: "Fish and Fisheries"}
+- {tipo: articulo, doi: "10.1111/ddi.12895", revista: "Diversity and Distributions"}
+- {tipo: articulo, doi: "10.1016/j.scitotenv.2018.05.227", revista: "Science of The Total Environment"}
+- {tipo: articulo, doi: "10.1080/24705357.2016.1276417", revista: "Journal of Ecohydraulics"}
+- {tipo: articulo, doi: "10.1016/j.limno.2016.09.004", revista: "Limnologica - Ecology and Management of Inland Waters"}
+- {tipo: articulo, doi: "10.1016/j.scitotenv.2017.06.025", revista: "Science of the Total Environment"}
+- {tipo: articulo, doi: "10.1111/jai.13025", revista: "Journal of Applied Ichthyology"}
+- {tipo: articulo, doi: "10.1016/j.ecolmodel.2016.10.006", revista: "Ecological Modelling"}
+- {tipo: articulo, doi: "10.1016/j.ecolmodel.2015.04.025", revista: "Ecological Modelling"}
+- {tipo: articulo, doi: "10.1111/jai.12625", revista: "Journal of Applied Ichthyology"}
+- {tipo: articulo, doi: "10.1002/rra.1598", revista: "River Research and Applications"}
+- {tipo: articulo, doi: "10.1016/j.scitotenv.2012.07.093", revista: "Science of the Total Environment"}
+- {tipo: articulo, doi: "10.1016/j.envsoft.2010.12.001", revista: "Environmental Modelling and Software"}
 
 # ---- Artículos sin DOI (blog) ----
 - tipo: articulo

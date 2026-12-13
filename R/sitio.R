@@ -49,6 +49,7 @@ preparar_publicaciones <- function(dias_validez = 7) {
       if (is.null(m)) {  # sin conexión y sin caché: se muestra solo el DOI
         m <- list(doi = p$doi, titulo = p$doi, anio = p$anio %||% NA_integer_)
       }
+      if (!is.null(p$revista)) m$revista <- p$revista
       fuente <- paste0(
         if (!is.null(m$revista)) paste0("<em>", htmlEscape(m$revista), "</em>") else "",
         if (!is.null(m$volumen)) paste0(" ", htmlEscape(m$volumen)) else "",

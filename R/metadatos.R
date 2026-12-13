@@ -26,6 +26,9 @@
   if (is.null(x)) return(NULL)
   x <- gsub("<[^>]+>", " ", x)
   x <- gsub("\\s+", " ", x)
+  # Las editoriales a veces envían entidades HTML (p. ej. "Parasites &amp; Vectors")
+  ent <- c("&amp;" = "&", "&lt;" = "<", "&gt;" = ">", "&quot;" = "\"", "&#39;" = "'", "&apos;" = "'")
+  for (k in names(ent)) x <- gsub(k, ent[[k]], x, fixed = TRUE)
   trimws(x)
 }
 
@@ -65,6 +68,7 @@ descargar_metadatos <- function(doi) {
   titulo <- csl$title; if (is.list(titulo)) titulo <- titulo[[1]]
   revista <- csl$`container-title`; if (is.list(revista)) revista <- revista[[1]] %||% NULL
   if (is.null(revista) || !nzchar(revista)) revista <- csl$publisher
+  revista <- .sin_etiquetas(revista)
 
   resumen <- .sin_etiquetas(csl$abstract) %||%
     .resumen_openalex(oa$abstract_inverted_index)
