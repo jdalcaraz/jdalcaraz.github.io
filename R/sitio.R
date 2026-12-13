@@ -43,6 +43,8 @@ source(file.path(.raiz(), "R", "metadatos.R"), encoding = "UTF-8")
 preparar_publicaciones <- function(dias_validez = 7) {
   pubs <- yaml::read_yaml(file.path(.raiz(), "datos", "publicaciones.yml"))
   dir_cache <- file.path(.raiz(), "datos", "cache")
+  cat("[metadatos] Clave OpenAlex configurada:",
+      if (nzchar(Sys.getenv("OPENALEX_API_KEY"))) "sí" else "no", "\n", file = stderr())
   lapply(pubs, function(p) {
     if (!is.null(p$doi)) {
       m <- obtener_metadatos(p$doi, dir_cache, dias_validez)
