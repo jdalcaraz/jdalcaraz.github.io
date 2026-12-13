@@ -39,6 +39,36 @@
   paste(palabras[order(pos)], collapse = " ")
 }
 
+# Trabajos que citan un artículo, según OpenAlex (más recientes primero).
+.citantes <- function(id_oa, clave = "") {
+  if (is.null(id_oa)) return(NULL)
+  wid <- sub(".*/", "", id_oa)
+  lista <- list(); cursor <- "*"
+  repeat {
+    q <- list(filter = paste0("cites:", wid), per_page = 200, cursor = cursor,
+              sort = "publication_year:desc",
+              select = "display_name,publication_year,authorships,primary_location")
+    if (nzchar(clave)) q$api_key <- clave
+    j <- .peticion("https://api.openalex.org/works", consulta = q) |>
+      httr2::resp_body_json(simplifyVector = FALSE)
+    for (w in j$results) {
+      nombres <- vapply(w$authorships %||% list(),
+                        function(a) a$author$display_name %||% "", character(1))
+      autores <- if (length(nombres) > 3) paste0(paste(nombres[1:3], collapse = ", "), " et al.")
+                 else paste(nombres, collapse = ", ")
+      lista[[length(lista) + 1]] <- list(
+        autores = autores,
+        anio = w$publication_year,
+        titulo = .sin_etiquetas(w$display_name),
+        revista = .sin_etiquetas(w$primary_location$source$display_name)
+      )
+    }
+    cursor <- j$meta$next_cursor
+    if (is.null(cursor) || length(j$results) == 0) break
+  }
+  lista
+}
+
 descargar_metadatos <- function(doi) {
   url_doi <- paste0("https://doi.org/", doi)
 
@@ -73,6 +103,11 @@ descargar_metadatos <- function(doi) {
   resumen <- .sin_etiquetas(csl$abstract) %||%
     .resumen_openalex(oa$abstract_inverted_index)
 
+  citantes <- tryCatch(.citantes(oa$id, clave), error = function(e) {
+    warning("No se pudo descargar la lista de citas de ", doi, ": ", conditionMessage(e))
+    NULL
+  })
+
   pdf <- NULL
   if (isTRUE(oa$open_access$is_oa)) pdf <- oa$best_oa_location$pdf_url
 
@@ -88,6 +123,7 @@ descargar_metadatos <- function(doi) {
     resumen = resumen,
     bibtex = bib,
     citas = oa$cited_by_count,
+    citantes = citantes,
     pdf = pdf,
     descargado = Sys.time()
   )

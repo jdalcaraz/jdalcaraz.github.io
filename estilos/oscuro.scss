@@ -60,7 +60,12 @@ section.anio h3 { font-size: 1.1rem; color: $texto-suave; margin: 1.5rem 0 .5rem
   .bibtex-caja { margin-top: .6rem;
     pre { font-size: .75rem; margin: 0 0 .4rem; white-space: pre-wrap; } }
   &.con-altmetric .pub-acciones { padding-right: 5.5rem; min-height: 64px; align-items: flex-end; align-content: flex-end; }
-  &.con-altmetric .bibtex-caja { margin-right: 5.5rem; }
+  .citantes-caja { margin-top: .6rem; max-height: 16rem; overflow-y: auto; font-size: .8rem;
+                   border-top: 1px solid $borde; padding-top: .5rem;
+    .citantes-titulo { margin: 0 0 .3rem; font-weight: 600; }
+    ol { margin: 0; padding-left: 1.4rem; }
+    li { margin-bottom: .25rem; } }
+  &.con-altmetric .bibtex-caja, &.con-altmetric .citantes-caja { margin-right: 5.5rem; }
   .altmetric-embed { position: absolute; right: 1rem; bottom: 1rem; }
 }
 

@@ -59,7 +59,7 @@ preparar_publicaciones <- function(dias_validez = 7) {
       list(tipo = p$tipo, anio = m$anio, autores = m$autores %||% "",
            titulo = m$titulo, fuente = HTML(fuente), resumen = .recortar(m$resumen),
            doi = p$doi, url = paste0("https://doi.org/", p$doi), bibtex = m$bibtex,
-           citas = m$citas, pdf = m$pdf)
+           citas = m$citas, citantes = m$citantes, pdf = m$pdf)
     } else {
       list(tipo = p$tipo, anio = as.integer(p$anio), autores = p$autores,
            titulo = p$titulo, fuente = p$fuente, resumen = NULL,
@@ -121,7 +121,10 @@ html_publicaciones <- function(pubs, t, variantes) {
                              tags$i(class = "bi bi-box-arrow-up-right"), if (!is.null(pb$doi)) "DOI" else "Link"),
       if (!is.null(pb$bibtex)) tags$button(class = "boton ver-bibtex", type = "button",
                                            tags$i(class = "bi bi-quote"), "BibTeX"),
-      if (!is.null(pb$citas)) span(class = "citas", paste0(t$citas, ": ", pb$citas))
+      if (length(pb$citantes) > 0)
+        tags$button(class = "boton ver-citas", type = "button",
+                    tags$i(class = "bi bi-chat-quote"), paste0(t$citas, ": ", pb$citas))
+      else if (!is.null(pb$citas)) span(class = "citas", paste0(t$citas, ": ", pb$citas))
     )
     con_altmetric <- !is.null(pb$doi) && pb$tipo == "articulo"
     tags$article(class = if (con_altmetric) "pub con-altmetric" else "pub", `data-tipo` = pb$tipo,
@@ -134,6 +137,12 @@ html_publicaciones <- function(pubs, t, variantes) {
       if (!is.null(pb$bibtex)) div(class = "bibtex-caja", hidden = NA,
         tags$pre(pb$bibtex),
         tags$button(class = "boton copiar", type = "button", `data-copiado` = t$copiado, t$copiar)),
+      if (length(pb$citantes) > 0) div(class = "citantes-caja", hidden = NA,
+        p(class = "citantes-titulo", t$titulo_citantes),
+        tags$ol(lapply(pb$citantes, function(cc) tags$li(
+          paste0(cc$autores, " (", cc$anio %||% "s.f.", "). ", cc$titulo, ".",
+                 if (!is.null(cc$revista)) paste0(" ", cc$revista, ".") else "")
+        )))),
       if (con_altmetric)
         div(class = "altmetric-embed", `data-badge-type` = "donut",
             `data-doi` = pb$doi, `data-hide-no-mentions` = "true")

@@ -20,6 +20,12 @@ document.addEventListener("DOMContentLoaded", function () {
       caja.hidden = !caja.hidden;
     });
   });
+  document.querySelectorAll(".ver-citas").forEach(function (b) {
+    b.addEventListener("click", function () {
+      const caja = b.closest(".pub").querySelector(".citantes-caja");
+      caja.hidden = !caja.hidden;
+    });
+  });
   document.querySelectorAll(".copiar").forEach(function (b) {
     b.addEventListener("click", function () {
       const texto = b.parentElement.querySelector("pre").innerText;

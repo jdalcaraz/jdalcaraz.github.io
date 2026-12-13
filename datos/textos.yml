@@ -13,6 +13,7 @@ es:
   filtros: {todos: "Todos", articulo: "Artículos", congreso: "Congresos", libro: "Libro", datos: "Datos"}
   contadores: {articulo: "Artículos", congreso: "Congresos", citas: "Citas"}
   citas: "Citas"
+  titulo_citantes: "Trabajos que citan este artículo (según OpenAlex):"
   copiar: "Copiar"
   copiado: "¡Copiado!"
   pie_citas: "Citas según OpenAlex; pueden diferir de Google Scholar."
@@ -30,6 +31,7 @@ en:
   filtros: {todos: "All", articulo: "Journal articles", congreso: "Conferences", libro: "Book", datos: "Data"}
   contadores: {articulo: "Articles", congreso: "Conferences", citas: "Citations"}
   citas: "Citations"
+  titulo_citantes: "Works citing this article (according to OpenAlex):"
   copiar: "Copy"
   copiado: "Copied!"
   pie_citas: "Citation counts from OpenAlex; they may differ from Google Scholar."

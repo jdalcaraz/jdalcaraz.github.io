@@ -31,6 +31,8 @@ jobs:
           echo "Publicaciones (ES): $(grep -oE 'class="pub( con-altmetric)?"' _site/index.html | wc -l)"
           echo "Publicaciones (EN): $(grep -oE 'class="pub( con-altmetric)?"' _site/en/index.html | wc -l)"
           echo "Con BibTeX: $(grep -o 'class="bibtex-caja"' _site/index.html | wc -l)"
+          echo "Con lista de citas: $(grep -o 'class="citantes-caja"' _site/index.html | wc -l)"
+          echo "Trabajos citantes listados: $(sed -n '/citantes-caja/,/<\/ol>/p' _site/index.html | grep -o '<li>' | wc -l)"
           echo "Con resumen: $(grep -o 'class="pub-resumen"' _site/index.html | wc -l)"
           echo "Contadores: $(grep -o 'class="valor">[0-9]*' _site/index.html | sed 's/.*>//' | tr '\n' ' ')"
           echo "Titulos:"; grep -o '<h4 class="pub-titulo">[^<]*' _site/index.html | sed 's/.*>/  - /'

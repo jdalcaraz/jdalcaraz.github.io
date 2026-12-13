@@ -2,6 +2,7 @@
 # ------------------------------------------------------------------
 # - `revista` (opcional) sustituye al nombre que da la editorial; en los
 #   artículos se ha copiado de ORCID (2026-12-13) a petición de Juan Diego.
+#   "Science of The Total Environment" unificado con la grafía de la editorial (Crossref).
 # - Si un trabajo tiene DOI, basta con poner `doi` y `tipo`: autores,
 #   título, revista, año, resumen, citas y BibTeX se descargan solos
 #   al generar la web (doi.org + OpenAlex).
@@ -24,13 +25,13 @@
 - {tipo: articulo, doi: "10.1016/j.scitotenv.2018.05.227", revista: "Science of The Total Environment"}
 - {tipo: articulo, doi: "10.1080/24705357.2016.1276417", revista: "Journal of Ecohydraulics"}
 - {tipo: articulo, doi: "10.1016/j.limno.2016.09.004", revista: "Limnologica - Ecology and Management of Inland Waters"}
-- {tipo: articulo, doi: "10.1016/j.scitotenv.2017.06.025", revista: "Science of the Total Environment"}
+- {tipo: articulo, doi: "10.1016/j.scitotenv.2017.06.025", revista: "Science of The Total Environment"}
 - {tipo: articulo, doi: "10.1111/jai.13025", revista: "Journal of Applied Ichthyology"}
 - {tipo: articulo, doi: "10.1016/j.ecolmodel.2016.10.006", revista: "Ecological Modelling"}
 - {tipo: articulo, doi: "10.1016/j.ecolmodel.2015.04.025", revista: "Ecological Modelling"}
 - {tipo: articulo, doi: "10.1111/jai.12625", revista: "Journal of Applied Ichthyology"}
 - {tipo: articulo, doi: "10.1002/rra.1598", revista: "River Research and Applications"}
-- {tipo: articulo, doi: "10.1016/j.scitotenv.2012.07.093", revista: "Science of the Total Environment"}
+- {tipo: articulo, doi: "10.1016/j.scitotenv.2012.07.093", revista: "Science of The Total Environment"}
 - {tipo: articulo, doi: "10.1016/j.envsoft.2010.12.001", revista: "Environmental Modelling and Software"}
 
 # ---- Artículos sin DOI (blog) ----
