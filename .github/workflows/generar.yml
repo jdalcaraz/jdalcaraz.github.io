@@ -25,6 +25,9 @@ jobs:
 
       - name: Generar la web
         run: quarto render
+        env:
+          # Opcional: clave gratuita de OpenAlex guardada como secreto del repositorio
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
 
       - name: Comprobar el resultado
         run: |

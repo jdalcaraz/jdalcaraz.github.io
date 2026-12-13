@@ -43,9 +43,10 @@
 .citantes <- function(id_oa, clave = "") {
   if (is.null(id_oa)) return(NULL)
   wid <- sub(".*/", "", id_oa)
-  lista <- list(); cursor <- "*"
+  # Paginación con `page` (la de `cursor` exige clave API en OpenAlex).
+  lista <- list(); pagina <- 1
   repeat {
-    q <- list(filter = paste0("cites:", wid), per_page = 200, cursor = cursor,
+    q <- list(filter = paste0("cites:", wid), per_page = 200, page = pagina,
               sort = "publication_year:desc",
               select = "display_name,publication_year,authorships,primary_location")
     if (nzchar(clave)) q$api_key <- clave
@@ -63,8 +64,8 @@
         revista = .sin_etiquetas(w$primary_location$source$display_name)
       )
     }
-    cursor <- j$meta$next_cursor
-    if (is.null(cursor) || length(j$results) == 0) break
+    if (length(j$results) < 200 || pagina >= 20) break
+    pagina <- pagina + 1
   }
   lista
 }
