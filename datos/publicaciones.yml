@@ -14,6 +14,8 @@
 # ------------------------------------------------------------------
 
 # ---- Artículos con DOI (ORCID) ----
+# Añadido 2026-12-13 a petición de Juan Diego (no estaba en ORCID); metadatos comprobados en Crossref.
+- {tipo: articulo, doi: "10.1016/j.scitotenv.2023.167467", revista: "Science of The Total Environment"}
 - {tipo: articulo, doi: "10.3390/ani14101502", revista: "Animals"}
 - {tipo: articulo, doi: "10.3390/su16073075", revista: "Sustainability"}
 - {tipo: articulo, doi: "10.1007/s10531-024-02828-7", revista: "Biodiversity and Conservation"}

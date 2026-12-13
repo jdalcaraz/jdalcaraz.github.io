@@ -26,6 +26,8 @@ $texto-suave: #5b6675;
     &:hover { background: $primary; color: $body-bg; border-color: $primary; } }
 }
 
+#biografia p { text-align: justify; hyphens: auto; }
+
 .contenido h2 { font-size: 1.3rem; font-weight: 700; border-bottom: 2px solid $primary;
                 padding-bottom: .3rem; margin-top: 2rem; }
 
