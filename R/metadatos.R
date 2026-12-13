@@ -73,12 +73,24 @@
 descargar_metadatos <- function(doi) {
   url_doi <- paste0("https://doi.org/", doi)
 
-  csl <- .peticion(url_doi, accept = "application/vnd.citationstyles.csl+json") |>
-    httr2::resp_body_json(simplifyVector = FALSE)
+  # 1.º doi.org; si falla (p. ej. DOIs de DataCite como figshare o Digital.CSIC),
+  # se prueba directamente la API de DataCite.
+  url_dc <- function(formato) paste0("https://api.datacite.org/dois/", formato, "/", doi)
+  csl <- tryCatch(
+    .peticion(url_doi, accept = "application/vnd.citationstyles.csl+json") |>
+      httr2::resp_body_json(simplifyVector = FALSE),
+    error = function(e) {
+      cat("[metadatos] doi.org falló para ", doi, ": ", conditionMessage(e), "\n", file = stderr())
+      .peticion(url_dc("application/vnd.citationstyles.csl+json")) |>
+        httr2::resp_body_json(simplifyVector = FALSE)
+    }
+  )
 
   bib <- tryCatch(
     .peticion(url_doi, accept = "application/x-bibtex") |> httr2::resp_body_string(),
-    error = function(e) NULL
+    error = function(e) tryCatch(
+      .peticion(url_dc("application/x-bibtex")) |> httr2::resp_body_string(),
+      error = function(e2) NULL)
   )
 
   clave <- Sys.getenv("OPENALEX_API_KEY")  # opcional: las consultas por DOI son gratuitas
@@ -139,7 +151,7 @@ obtener_metadatos <- function(doi, dir_cache, dias_validez = 7) {
     return(previo)
   }
   nuevo <- tryCatch(descargar_metadatos(doi), error = function(e) {
-    warning("No se pudieron descargar los metadatos de ", doi, ": ", conditionMessage(e))
+    cat("[metadatos] SIN DATOS para ", doi, ": ", conditionMessage(e), "\n", file = stderr())
     NULL
   })
   if (is.null(nuevo)) return(previo)
