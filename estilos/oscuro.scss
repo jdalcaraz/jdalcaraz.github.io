@@ -55,10 +55,11 @@ section.anio h3 { font-size: 1.1rem; color: $texto-suave; margin: 1.5rem 0 .5rem
            text-decoration: none; cursor: pointer; background: transparent; color: inherit;
     i { margin-right: .3rem; }
     &:hover { border-color: $primary; color: $primary; } }
-  .citas { font-size: .8rem; color: $texto-suave; }
+  .citas { display: inline-flex; align-items: center; height: 1.9rem; line-height: 1;
+           font-size: .8rem; color: $texto-suave; }
   .bibtex-caja { margin-top: .6rem;
     pre { font-size: .75rem; margin: 0 0 .4rem; white-space: pre-wrap; } }
-  &.con-altmetric .pub-acciones { padding-right: 5.5rem; min-height: 64px; align-items: flex-end; }
+  &.con-altmetric .pub-acciones { padding-right: 5.5rem; min-height: 64px; align-items: flex-end; align-content: flex-end; }
   &.con-altmetric .bibtex-caja { margin-right: 5.5rem; }
   .altmetric-embed { position: absolute; right: 1rem; bottom: 1rem; }
 }

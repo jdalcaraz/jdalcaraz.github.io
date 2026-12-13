@@ -1,4 +1,4 @@
-# Portafolio académico de Juan Diego Alcaraz Hernández (sitio v09)
+# Portafolio académico de Juan Diego Alcaraz Hernández (sitio v10)
 
 Web hecha con Quarto + R. Todo el contenido está en `datos/`:
 
