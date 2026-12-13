@@ -32,5 +32,7 @@ y vuelve a generar la web.
 ## Generarla y publicarla en GitHub (sin R en tu ordenador)
 Cada vez que se sube un cambio a la rama `main`, GitHub genera la web y la
 publica en https://jdalcaraz.github.io (`.github/workflows/generar.yml`).
+Además se regenera sola cada lunes por la mañana para actualizar las citas.
+GitHub desactiva esta tarea si el repositorio pasa 60 días sin cambios: se reactiva en Actions.
 Requisito (una sola vez): Settings → Pages → Source = **GitHub Actions**.
 Para ver cómo fue: pestaña **Actions** → última ejecución "Generar y publicar web".

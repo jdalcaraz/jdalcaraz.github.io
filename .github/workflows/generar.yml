@@ -1,12 +1,15 @@
 # Genera la web con Quarto + R en GitHub (sin necesidad de R en tu ordenador)
 # y la publica en GitHub Pages (https://jdalcaraz.github.io).
-# Se ejecuta en cada cambio de la rama main o a mano desde la pestaña "Actions".
+# Se ejecuta en cada cambio de la rama main, cada lunes (para actualizar las citas)
+# o a mano desde la pestaña "Actions".
 # Requisito: Settings > Pages > Source = "GitHub Actions".
 name: Generar y publicar web
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"  # lunes 05:17 UTC (06:17 en Madrid en invierno)
   workflow_dispatch:
 
 permissions:
